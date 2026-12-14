@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <SD.h>
 #include <esp_heap_caps.h>
 #include <freertos/task.h>
 #include "globals.h"
@@ -86,6 +87,7 @@ void setup() {
                               wartrisFont2x3Buf,
                               sizeof(wartrisFont2x3Buf) / sizeof(uint16_t));
 
+    SD.end();
     weatherInit();
     cryptoInit();
     // LEDC ch 0; pin attaches only while a melody plays. The ILI9341 revision needs
