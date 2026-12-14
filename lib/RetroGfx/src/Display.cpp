@@ -236,13 +236,13 @@ bool Display::begin(const char* colorMapPath, bool togglePanel) {
                   tft->width(), tft->height(), (unsigned)tft->getRotation());
 
 
-    if (!LittleFS.begin(false)) {
-        LOG_SERROR("[Display] LittleFS mount failed, retrying with format-on-fail");
-        if (!LittleFS.begin(true)) {
-            LOG_SERROR("[Display] LittleFS mount failed permanently");
-            return false;
-        }
+    static SPIClass sdSPI(VSPI);
+    sdSPI.begin(18, 19, 23, 5);
+    if (!SD.begin(5, sdSPI)) {
+        LOG_SERROR("[Display] SD mount failed");
+        return false;
     }
+
 
     if (!_matrix.loadFromFile(colorMapPath)) {
         LOG_SERROR("[Display] ColorMatrix load failed");
