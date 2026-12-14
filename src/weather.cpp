@@ -21,7 +21,7 @@ constexpr uint8_t  ICON_NONE = 0xFF;
 constexpr uint32_t RETRY_MS  = 60000;
 
 // open-meteo forecast endpoint (query params appended per fetch below).
-#define OPENMETEO_FORECAST_URL "https://api.open-meteo.com/v1/forecast"
+#define OPENMETEO_FORECAST_URL "http://open-meteo.com"
 
 // Convert a stored Celsius temperature to the configured display unit.
 static inline int displayTemp(int8_t celsius) {
