@@ -1,7 +1,7 @@
 #include "ColorMatrix.h"
 
 #include <Arduino.h>
-#include <LittleFS.h>
+#include <SD.h>
 
 namespace {
 
@@ -27,7 +27,7 @@ uint16_t bgr888_to_rgb565(uint8_t b, uint8_t g, uint8_t r) {
 bool ColorMatrix::loadFromFile(const char* path) {
     _loaded = false;
 
-    File f = LittleFS.open(path, "r");
+    File f = SD.open(path, "r");
     if (!f) {
         LOG_SERROR("[ColorMatrix] open failed: %s", path);
         return false;
