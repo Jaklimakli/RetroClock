@@ -1,7 +1,7 @@
 #include "PixelFont.h"
 
 #include <Arduino.h>
-#include <LittleFS.h>
+#include <SD.h>
 #include <string.h>
 
 namespace {
@@ -61,7 +61,7 @@ bool PixelFont::loadFromFile(const char* path,
     _numChars = 0;
     _charset  = nullptr;
 
-    File f = LittleFS.open(path, "r");
+    File f = SD.open(path, "r");
     if (!f) {
         LOG_SERROR("[PixelFont] open failed: %s", path);
         return false;
