@@ -1,0 +1,16 @@
+name: Build RetroClock
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install platformio
+      - run: pio run -e cyd-retroclock-prod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RetroClock-bin
+          path: .pio/build/cyd-retroclock-prod/firmware.bin
