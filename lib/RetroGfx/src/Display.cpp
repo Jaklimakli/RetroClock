@@ -1,7 +1,8 @@
 #include "Display.h"
 
 #include <Arduino.h>
-#include <LittleFS.h>
+#include <SD.h>
+#include <SPI.h>
 #include <type_traits>
 
 #define LGFX_USE_V1
