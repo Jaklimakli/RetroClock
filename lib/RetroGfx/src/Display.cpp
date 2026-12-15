@@ -87,7 +87,7 @@ public:
             // applies on ILI9341 boards, so the touch orientation ends up the same
             // on both: LovyanGFX adds panel rotation and touch offset before use.
             cfg.offset_rotation = std::is_same<PanelT, lgfx::Panel_ILI9341>::value ? 6 : 4;
-            cfg.spi_host        = VSPI_HOST;
+            cfg.spi_host        = -1;
             cfg.freq            = 1000000;
             cfg.pin_sclk        = 25;
             cfg.pin_mosi        = 32;
