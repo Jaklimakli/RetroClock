@@ -63,7 +63,7 @@ public:
             cfg.invert           = false;
             cfg.rgb_order        = false;
             cfg.dlen_16bit       = false;
-            cfg.bus_shared       = false;
+            cfg.bus_shared       = true;
             _panel.config(cfg);
         }
         {
@@ -82,7 +82,7 @@ public:
             cfg.y_min           = 0;
             cfg.y_max           = 4095;
             cfg.pin_int         = 36;
-            cfg.bus_shared      = false;
+            cfg.bus_shared      = true;
             // Counters the 180 deg rotation flip that Display::normalizeRotation()
             // applies on ILI9341 boards, so the touch orientation ends up the same
             // on both: LovyanGFX adds panel rotation and touch offset before use.
